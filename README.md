@@ -1,11 +1,11 @@
-# Surge 每日签到模块
+# AI中转站每日签到
 
-提供 Ainestra 与星驰 API 两个独立模块，默认每天 **13:00（下午 1 点，设备本地时间）** 执行。仓库版本为 **1.3.0**，每个模块分别保存本设备的登录态。
+提供 Ainestra 与星驰 API 两个独立模块，默认每天 **13:00（下午 1 点，设备本地时间）** 执行。仓库版本为 **1.3.1**，每个模块分别保存本设备的登录态。
 
 | 站点 | 模块版本 | 安装链接与说明 |
 | --- | --- | --- |
-| Ainestra | 1.2.1 | [模块](https://raw.githubusercontent.com/Kiritoner/ainestra-surge-checkin/main/ainestra-checkin.sgmodule)，见下文 |
-| 星驰 API | 1.0.0 | [模块](https://raw.githubusercontent.com/Kiritoner/ainestra-surge-checkin/main/xingchi-checkin.sgmodule) · [使用说明](docs/xingchi-checkin.md) |
+| Ainestra | 1.2.2 | [模块](https://raw.githubusercontent.com/Kiritoner/ai-relay-daily-checkin/main/ainestra-checkin.sgmodule)，见下文 |
+| 星驰 API | 1.0.1 | [模块](https://raw.githubusercontent.com/Kiritoner/ai-relay-daily-checkin/main/xingchi-checkin.sgmodule) · [使用说明](docs/xingchi-checkin.md) |
 
 以下为 **Ainestra** 的安装和使用说明。星驰 API 的接口、凭据与状态字段独立处理，详见其使用说明。
 
@@ -16,10 +16,10 @@
 在 Surge → 模块中添加以下 URL：
 
 ~~~text
-https://raw.githubusercontent.com/Kiritoner/ainestra-surge-checkin/main/ainestra-checkin.sgmodule
+https://raw.githubusercontent.com/Kiritoner/ai-relay-daily-checkin/main/ainestra-checkin.sgmodule
 ~~~
 
-[查看模块原文](https://raw.githubusercontent.com/Kiritoner/ainestra-surge-checkin/main/ainestra-checkin.sgmodule) · [查看 JavaScript](https://github.com/Kiritoner/ainestra-surge-checkin/blob/main/ainestra-checkin.js)
+[查看模块原文](https://raw.githubusercontent.com/Kiritoner/ai-relay-daily-checkin/main/ainestra-checkin.sgmodule) · [查看 JavaScript](https://github.com/Kiritoner/ai-relay-daily-checkin/blob/main/ainestra-checkin.js)
 
 Surge 会从 GitHub 下载配套脚本，无需手动复制 JS 到手机。设备需要能够访问 raw.githubusercontent.com。行条件要求 Surge iOS 5.11.0+ 或 Surge Mac 5.7.0+；项目尚未在 iPhone 上完成实机验证。
 

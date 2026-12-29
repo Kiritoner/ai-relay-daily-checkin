@@ -1,8 +1,8 @@
 {
-  "name": "ainestra-surge-checkin",
-  "version": "1.3.0",
+  "name": "ai-relay-daily-checkin",
+  "version": "1.3.1",
   "private": true,
-  "description": "Ainestra 与星驰 API 每日签到 Surge 模块：可编辑定时、独立签到与登录态保存开关",
+  "description": "AI中转站每日签到：Ainestra 与星驰 API 的 Surge 模块，可编辑定时、独立签到与登录态保存开关",
   "type": "module",
   "engines": {
     "node": ">=20"

@@ -1,13 +1,13 @@
 # 星驰 API 每日签到 · Surge 模块
 
-模块版本 **1.0.0**。用于 https://xingchiapi.com/dashboard 的每日签到，默认每天 **13:00（下午 1 点，设备本地时间）** 执行。
+模块版本 **1.0.1**。用于 https://xingchiapi.com/dashboard 的每日签到，默认每天 **13:00（下午 1 点，设备本地时间）** 执行。
 
 ## 安装与首次使用
 
 在 Surge → 模块中添加：
 
 ~~~text
-https://raw.githubusercontent.com/Kiritoner/ainestra-surge-checkin/main/xingchi-checkin.sgmodule
+https://raw.githubusercontent.com/Kiritoner/ai-relay-daily-checkin/main/xingchi-checkin.sgmodule
 ~~~
 
 模块会从同一仓库加载 xingchi-checkin.js。设备需要能访问 raw.githubusercontent.com；行条件要求 Surge iOS 5.11.0+ 或 Surge Mac 5.7.0+。

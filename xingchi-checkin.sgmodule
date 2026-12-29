@@ -1,6 +1,6 @@
 #!name=星驰 API 每日签到
 #!desc=签到与保存登录可分别开关；cronexp 设置定时，默认每天13:00（设备本地时间）。每次先查询服务端签到状态；自动从 GitHub 加载配套脚本。
-#!version=1.0.0
+#!version=1.0.1
 #!category=签到
 #!requirement=CORE_VERSION>=22
 #!arguments=cronexp:0 13 * * *,checkin_enabled:true,capture_enabled:true
@@ -10,5 +10,5 @@
 hostname = %APPEND% xingchiapi.com #!REQUIREMENT {{{capture_enabled}}}==true
 
 [Script]
-星驰 API 保存登录 = type=http-request,pattern=^https://xingchiapi\.com(?::443)?/api/v1/user/checkin(?:\?|$),script-path=https://raw.githubusercontent.com/Kiritoner/ainestra-surge-checkin/main/xingchi-checkin.js,timeout=5,argument="checkin_enabled={{{checkin_enabled}}}&capture_enabled={{{capture_enabled}}}" #!REQUIREMENT {{{capture_enabled}}}==true
-星驰 API 每日签到 = type=cron,cronexp="{{{cronexp}}}",script-path=https://raw.githubusercontent.com/Kiritoner/ainestra-surge-checkin/main/xingchi-checkin.js,timeout=60,wake-system=1,argument="checkin_enabled={{{checkin_enabled}}}&capture_enabled={{{capture_enabled}}}" #!REQUIREMENT {{{checkin_enabled}}}==true
+星驰 API 保存登录 = type=http-request,pattern=^https://xingchiapi\.com(?::443)?/api/v1/user/checkin(?:\?|$),script-path=https://raw.githubusercontent.com/Kiritoner/ai-relay-daily-checkin/main/xingchi-checkin.js,timeout=5,argument="checkin_enabled={{{checkin_enabled}}}&capture_enabled={{{capture_enabled}}}" #!REQUIREMENT {{{capture_enabled}}}==true
+星驰 API 每日签到 = type=cron,cronexp="{{{cronexp}}}",script-path=https://raw.githubusercontent.com/Kiritoner/ai-relay-daily-checkin/main/xingchi-checkin.js,timeout=60,wake-system=1,argument="checkin_enabled={{{checkin_enabled}}}&capture_enabled={{{capture_enabled}}}" #!REQUIREMENT {{{checkin_enabled}}}==true
