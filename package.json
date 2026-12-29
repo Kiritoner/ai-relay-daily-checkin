@@ -1,0 +1,14 @@
+{
+  "name": "ainestra-surge-checkin",
+  "version": "1.2.0",
+  "private": true,
+  "description": "Ainestra 每日签到 Surge 模块：可编辑定时、独立签到与登录态保存开关",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "check:module": "python3 scripts/validate-module.py"
+  }
+}
