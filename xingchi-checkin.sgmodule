@@ -1,0 +1,14 @@
+#!name=星驰 API 每日签到
+#!desc=签到与保存登录可分别开关；cronexp 设置定时，默认每天13:00（设备本地时间）。每次先查询服务端签到状态；自动从 GitHub 加载配套脚本。
+#!version=1.0.0
+#!category=签到
+#!requirement=CORE_VERSION>=22
+#!arguments=cronexp:0 13 * * *,checkin_enabled:true,capture_enabled:true
+#!arguments-desc=checkin_enabled：签到开关，true 开启，false 关闭（定时与手动运行均受此开关控制）\ncapture_enabled：保存登录开关，true 开启，false 关闭；保存成功后可关闭，需要更新令牌时再开启\n关闭开关会保留已有登录态与签到记录\ncronexp：定时表达式，按设备本地时间触发\n默认每天13:00：0 13 * * *\n每天08:00：0 8 * * *\n每天08:00和20:00：0 8,20 * * *\n以服务端 claimed_today 判断当天是否已签到；默认两个开关均开启。
+
+[MITM]
+hostname = %APPEND% xingchiapi.com #!REQUIREMENT {{{capture_enabled}}}==true
+
+[Script]
+星驰 API 保存登录 = type=http-request,pattern=^https://xingchiapi\.com(?::443)?/api/v1/user/checkin(?:\?|$),script-path=https://raw.githubusercontent.com/Kiritoner/ainestra-surge-checkin/main/xingchi-checkin.js,timeout=5,argument="checkin_enabled={{{checkin_enabled}}}&capture_enabled={{{capture_enabled}}}" #!REQUIREMENT {{{capture_enabled}}}==true
+星驰 API 每日签到 = type=cron,cronexp="{{{cronexp}}}",script-path=https://raw.githubusercontent.com/Kiritoner/ainestra-surge-checkin/main/xingchi-checkin.js,timeout=60,wake-system=1,argument="checkin_enabled={{{checkin_enabled}}}&capture_enabled={{{capture_enabled}}}" #!REQUIREMENT {{{checkin_enabled}}}==true

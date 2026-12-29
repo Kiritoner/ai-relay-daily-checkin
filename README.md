@@ -1,6 +1,13 @@
-# Ainestra 每日签到 · Surge 模块
+# Surge 每日签到模块
 
-为 api.ainestracloud.com 的每日签到页面提供定时签到，默认每天 **13:00（下午 1 点，设备本地时间）** 执行。当前版本为 **1.2.1**。
+提供 Ainestra 与星驰 API 两个独立模块，默认每天 **13:00（下午 1 点，设备本地时间）** 执行。仓库版本为 **1.3.0**，每个模块分别保存本设备的登录态。
+
+| 站点 | 模块版本 | 安装链接与说明 |
+| --- | --- | --- |
+| Ainestra | 1.2.1 | [模块](https://raw.githubusercontent.com/Kiritoner/ainestra-surge-checkin/main/ainestra-checkin.sgmodule)，见下文 |
+| 星驰 API | 1.0.0 | [模块](https://raw.githubusercontent.com/Kiritoner/ainestra-surge-checkin/main/xingchi-checkin.sgmodule) · [使用说明](docs/xingchi-checkin.md) |
+
+以下为 **Ainestra** 的安装和使用说明。星驰 API 的接口、凭据与状态字段独立处理，详见其使用说明。
 
 模块从本仓库加载 JavaScript，手机只需添加模块链接；首次使用仍需在手机上获取登录态。项目不包含账户令牌、密码或 API Key。
 
@@ -67,6 +74,8 @@ npm test
 
 测试使用虚构令牌和模拟响应，不访问账户，不提交真实签到。GitHub Actions 会在 push 和 pull request 时执行测试。
 
+当前共有 46 项模拟测试：Ainestra 21 项、星驰 API 25 项。
+
 在安装 Surge Mac 的机器上，通过 Surge LSP 校验模块：
 
 ~~~sh
@@ -102,12 +111,15 @@ npm run check:module
 ~~~text
 ainestra-checkin.sgmodule      远程加载版模块
 ainestra-checkin.js            签到与登录态保存逻辑
+xingchi-checkin.sgmodule       星驰 API 独立模块
+xingchi-checkin.js             星驰 API 签到与登录态保存逻辑
+docs/xingchi-checkin.md        星驰 API 安装说明与验证范围
 tests/                        模拟测试
 scripts/validate-module.py    Surge Mac 离线语法校验
 .github/workflows/test.yml    GitHub Actions 自动测试
 ~~~
 
-21 项模拟测试覆盖域名范围、凭据更新、北京时间跨日、重复执行、错误响应、401/403/429、Cloudflare、跳转、提交超时、服务端复查、并发保护、清除缓存和开关独立生效。
+Ainestra 的 21 项模拟测试覆盖域名范围、凭据更新、北京时间跨日、重复执行、错误响应、401/403/429、Cloudflare、跳转、提交超时、服务端复查、并发保护、清除缓存和开关独立生效。
 
 曾在 Surge Mac 上验证登录态获取、后台状态查询、当天去重，以及关闭签到后不访问网站。真实未签到日期的自动领取和 iOS 实机运行仍待验证。
 
