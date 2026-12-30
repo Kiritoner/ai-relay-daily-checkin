@@ -1,11 +1,13 @@
 # AI中转站每日签到
 
-提供 Ainestra 与星驰 API 两个独立模块，默认每天 **13:00（下午 1 点，设备本地时间）** 执行。仓库版本为 **1.3.1**，每个模块分别保存本设备的登录态。
+提供 Ainestra 与星驰 API 两个独立模块，默认每天 **13:00（下午 1 点，设备本地时间）** 执行。仓库版本为 **1.4.0**，每个模块分别保存本设备的登录态。
 
 | 站点 | 模块版本 | 安装链接与说明 |
 | --- | --- | --- |
 | Ainestra | 1.2.2 | [模块](https://raw.githubusercontent.com/Kiritoner/ai-relay-daily-checkin/main/ainestra-checkin.sgmodule)，见下文 |
-| 星驰 API | 1.0.1 | [模块](https://raw.githubusercontent.com/Kiritoner/ai-relay-daily-checkin/main/xingchi-checkin.sgmodule) · [使用说明](docs/xingchi-checkin.md) |
+| 星驰 API | 1.1.0 | [模块](https://raw.githubusercontent.com/Kiritoner/ai-relay-daily-checkin/main/xingchi-checkin.sgmodule) · [使用说明](docs/xingchi-checkin.md) |
+
+星驰 API 支持多账号：在模块参数中为每个登录账号设置不同的 account 槽位，依次登录并刷新控制台保存；定时或手动运行会处理全部已保存账号。已有单账号登录态会自动迁移到槽位 1，详见[多账号说明](docs/xingchi-checkin.md#添加和更新多个账号)。
 
 以下为 **Ainestra** 的安装和使用说明。星驰 API 的接口、凭据与状态字段独立处理，详见其使用说明。
 
@@ -74,7 +76,7 @@ npm test
 
 测试使用虚构令牌和模拟响应，不访问账户，不提交真实签到。GitHub Actions 会在 push 和 pull request 时执行测试。
 
-当前共有 46 项模拟测试：Ainestra 21 项、星驰 API 25 项。
+当前共有 61 项模拟测试：Ainestra 21 项、星驰 API 40 项。
 
 在安装 Surge Mac 的机器上，通过 Surge LSP 校验模块：
 
