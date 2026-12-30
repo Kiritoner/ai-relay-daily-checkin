@@ -73,4 +73,4 @@ account 是本机保存登录态时使用的槽位名称。可以使用 1、2，
 
 接口依据为站点公开的 DashboardView-BDcoH9v5.js、AppLayout.vue_vue_type_script_setup_true_lang-b-as8AzG.js 与 index-CB4mEhXQ.js。模拟测试使用虚构凭据，覆盖原有签到流程、开关、访问限制，以及多账号迁移、槽位隔离、重复捕获和执行期间的凭据变化，由 GitHub Actions 执行。
 
-原单账号版本曾通过 Surge 模块语法校验，并在 Surge Mac 中验证关闭签到的分支不访问网站。**多账号版本尚未完成 Surge 实机验证，真实账户领取和 iOS 实机运行仍待验证。** 不包含任何用户凭据。
+多账号版本已通过本地 40 项星驰模拟测试和 Surge LSP 离线模块语法校验；与 Ainestra 的 21 项测试合计 61 项全部通过。原单账号版本曾在 Surge Mac 中验证关闭签到的分支不访问网站。**多账号版本尚未完成 Surge 实机验证，真实账户领取和 iOS 实机运行仍待验证。** 不包含任何用户凭据。
