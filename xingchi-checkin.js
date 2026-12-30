@@ -76,11 +76,22 @@
     return data && data.accounts.find(item => item.name === entry.name &&
       item.auth.id === entry.auth.id && item.auth.authorization === entry.auth.authorization);
   }
+  function mergeNotices(previous, incoming) {
+    const notices = { ...previous };
+    for (const kind of Object.keys(incoming || {})) {
+      const date = incoming[kind];
+      if (typeof notices[kind] !== "string" || date > notices[kind]) notices[kind] = date;
+    }
+    return notices;
+  }
   function saveState(entry, state) {
     const data = readData();
     const index = data ? data.accounts.findIndex(item => item.name === entry.name &&
       item.auth.id === entry.auth.id && item.auth.authorization === entry.auth.authorization) : -1;
     if (index < 0) return false;
+    // Capture can add notices while an account's HTTP request is pending.
+    // Merge those dates before saving this run's state snapshot.
+    state.notices = mergeNotices(stateFor(data.accounts[index]).notices, state.notices);
     data.accounts[index].state = state;
     write(ACCOUNTS, data);
     return true;
@@ -102,9 +113,10 @@
     return new Date(Date.now() + 8 * 3600000).toISOString().slice(0, 10);
   }
   function report(entry, state, kind, subtitle, text) {
-    if (!current(entry)) return;
+    const latest = current(entry);
+    if (!latest) return;
     log(label(entry) + " · " + subtitle + "：" + text);
-    state.notices = state.notices && typeof state.notices === "object" ? state.notices : {};
+    state.notices = mergeNotices(stateFor(latest).notices, state.notices);
     if (state.notices[kind] === noticeDate()) return;
     state.notices[kind] = noticeDate();
     if (saveState(entry, state)) notify(label(entry) + " · " + subtitle, text);
