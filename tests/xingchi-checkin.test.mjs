@@ -418,6 +418,21 @@ test('replacement during verification prevents stale state and stale success not
   assert.deepEqual(saved(store), renewed); assert.equal(r.notifications.length, 0);
 });
 
+test('notices captured during GET survive completion and remain deduplicated', async () => {
+  const store = accountStore([entry('1', auth, { notices: { duplicate: '2026-12-28' } })]);
+  const reply = ok(info(true));
+  reply.effect = current => mutate(current, data => {
+    data.accounts[0].state.notices.duplicate = '2026-12-29';
+    data.accounts[0].state.notices.confirmed = '2026-12-29';
+  });
+  const r = await execute({ store, replies: [reply] });
+  assert.equal(stateOf(store).notices.duplicate, '2026-12-29');
+  assert.equal(stateOf(store).notices.confirmed, '2026-12-29');
+  assert.equal(r.notifications.length, 0);
+  const capture = await execute({ store, argument: 'account=another', request: browserRequest() });
+  assert.equal(capture.notifications.length, 0);
+});
+
 test('reset during GET prevents POST and never recreates cleared credentials or state', async () => {
   const store = accountStore([entry('1')]), reply = ok(info(false));
   reply.effect = current => { for (const key of [AUTH, STATE, LOCK, ACCOUNTS]) delete current[key]; };
